@@ -94,6 +94,6 @@ tags={
 	"Gameplay"
 	"National Focuses"
 }
-supported_version="1.19.*"
-path="C:/Users/september13line/Documents/Paradox Interactive/Hearts of Iron IV/mod/KaiserreduX"
+supported_version="1.20.*"
+path="C:/Users/september13line/Documents/Paradox Interactive/Hearts of Iron IV/mod/kxr"
 remote_file_id="2206134307"

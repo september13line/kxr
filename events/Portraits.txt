@@ -6235,6 +6235,12 @@ country_event = { #Jiang Qing Portrait
 				portrait = "gfx/leaders/LEC/Portrait_LEC_Jiang_Qing.png"
 			}
 		}
+		if = {
+			limit = {
+				has_country_flag = LEC_jiang_qing_white_dress
+			}
+			clr_country_flag = LEC_jiang_qing_white_dress
+		}
 	}
 	
 	option = { #Alt
@@ -6245,6 +6251,7 @@ country_event = { #Jiang Qing Portrait
 				portrait = "gfx/leaders/LEC/Portrait_LEC_Jiang_Qing_Real_Alt.png"
 			}
 		}
+		set_country_flag = LEC_jiang_qing_white_dress
 	}
 }
 
@@ -6774,6 +6781,34 @@ country_event = { #Rockwell Portrait
 			limit = { has_country_leader = { name = "George Lincoln Rockwell" ruling_only = yes } }
 			set_country_leader_portrait = {
 				portrait = "gfx/leaders/USA/Portrait_USA_George_Lincoln_Rockwell_Admiral.png"
+			}
+		}
+	}
+}
+country_event = { #Pronay Portrait
+	id = portrait_picker.94
+	title = portrait_picker.94.t 
+	desc = portrait_picker.94.d
+	
+	picture = GFX_HUN_pronay_picker
+
+	is_triggered_only = yes
+	
+	option = { #Plumed Hat
+		name = portrait_picker.94.a
+		if = {	
+			limit = { has_country_leader = { name = "Pál Prónay" ruling_only = yes } }
+			set_country_leader_portrait = {
+				portrait = "gfx/leaders/HUN/Portrait_HUN_Pal_Pronay2.png"
+			}
+		}
+	}
+	option = { #Helmet
+		name = portrait_picker.94.b
+		if = {	
+			limit = { has_country_leader = { name = "Pál Prónay" ruling_only = yes } }
+			set_country_leader_portrait = {
+				portrait = "gfx/leaders/HUN/Portrait_HUN_Pal_Pronay_KX.png"
 			}
 		}
 	}
