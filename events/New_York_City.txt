@@ -10329,7 +10329,7 @@ country_event = { #CF Leadership
 			desc = "POLITICS_MOLLOY_DESC"
 			picture = "gfx/leaders/NYC/Portrait_NYC_Thomas_Edmund_Molloy.png"
 			expire = "1.1.1"
-			ideology = pioism_subtype
+			ideology = natpop_theocracy_subtype
 			traits = {}
 		}
 	}
@@ -11603,7 +11603,11 @@ country_event = { #Italy Reclaimed
 				add_state_core = PREV
 			}
 		}
-		set_cosmetic_tag = NYC_ITALY
+		if = { 
+			limit = { has_cosmetic_tag = NYC_USA_GENEROSO }
+			set_cosmetic_tag = NYC_USA_GENEROSO_ITALY
+		}
+		else = { set_cosmetic_tag = NYC_ITALY }
 	}
 }
 
