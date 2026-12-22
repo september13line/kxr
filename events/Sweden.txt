@@ -4053,11 +4053,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 					}
 				SWE_create_folk = yes
 				drop_cosmetic_tag = yes
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau
+
 
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait		
@@ -4070,11 +4066,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 						}
 				SWE_create_folk_2 = yes
 				drop_cosmetic_tag = yes	
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau
+
 
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait		
@@ -4087,11 +4079,7 @@ country_event = { #Coronation of Carl XVI ##LS##
 						}
 				SWE_create_folk_3 = yes
 				drop_cosmetic_tag = yes	
-		remove_all_ministers = yes
-		add_ideas = SWE_Helge_Jung_hog_pau
-		add_ideas = SWE_Gunnar_Berggren_for_pau
-		add_ideas = SWE_Marcus_Wallenberg_eco_pau
-		add_ideas = SWE_Axel_Rappe_sec_pau	
+
 		
 		add_country_leader_trait = SWE_bleeding_heart_king_trait
 		add_country_leader_trait = SWE_puppet_king_trait
@@ -6313,6 +6301,7 @@ country_event = { #sesame street ##LS##
 		}
 		
 		hidden_effect = {
+			set_cosmetic_tag = SWE_natpop_king
 			country_event = { id = swereact.148 days = 50 }
 			news_event = { id = newsswe.18 days = 1 }
 			remove_all_ministers = yes
@@ -16350,19 +16339,24 @@ country_event = { #colonial question - no ACW
 	immediate = { log = "[GetDateText]: [Root.GetName]: event swefop.110 FROM = [From.GetName]" }
 	title = swefop.110.t
 	desc = swefop.110.d
-	picture = GFX_report_event_SWE_New_Sweden_Colonyswe
+	picture = GFX_report_event_SWE_New_Sweden_Colony
 
 	fire_only_once = yes
 	is_triggered_only = yes
 
 	option = { #YES!!!
 		name = swefop.110.a
+		ai_chance = {
+			factor = 0			
+		}
 		set_country_flag = SWE_flag_colonial_supported
 	}
 
 	option = { #no
-		name = swefop.110.a
-
+		name = swefop.110.b
+		ai_chance = {
+			factor = 100		
+		}
 	}	
 }
 
