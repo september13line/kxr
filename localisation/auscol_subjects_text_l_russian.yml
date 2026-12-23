@@ -8,13 +8,13 @@ AUS_special_status_territory: "§C-Территория с особым стат
 AUS_sovereign_kingdom: "§G-Суверенное Королевство-§!"
 VARIABLE: "§Y[THIS.GetNameDef]§! - [?THIS.subject_revolt_progress|%Y0]\nк §Rвосстанию§!"
 COLLAPSE: "§YАвстрийская Империя§! - [?THIS.subject_revolt_progress|%Y0]\nк §Rполному краху§!"
-EMPEROR: "§CАвстрия§! является §YИмперией§!"
+EMPEROR: "За §CАвстрией§! закреплён §Yимператорский титул§! в §Gимперии§!"
 
 AUS_minorities_left: "§YЭтнические§! беспорядки\n\n[AUS.GetFlag] §YГерманское§! недовольство - §R[?AUS.german_unrest]§!.\n[SLO.GetFlag] §YСловенское§! недовольство - §R[?AUS.slovene_unrest]§!.\n[ITA.GetFlag] §YИтальянское§! недовольство - §R[?AUS.italian_unrest]§!.\n[CRR.GetFlag] §YХорватское§! недовольство - §R[?AUS.croat_unrest]§!.\n"
 
 #AUS_minorities_right: "§YEthnic§! effects\n§Y15%§! per minority\n[AUS.GetFlag] [?AUS.german_stability|%R0] £stability_icon , [?AUS.german_war_support|%R0] £war_support_icon \n[SLO.GetFlag] [?AUS.slovene_stability|%R0] £stability_icon , [?AUS.slovene_war_support|%R0] £war_support_icon \n[ITA.GetFlag] [?AUS.italian_stability|%R0] £stability_icon , [?AUS.italian_war_support|%R0] £war_support_icon \n[CRR.GetFlag] [?AUS.croat_stability|%R0] £stability_icon , [?AUS.croat_war_support|%R0] £war_support_icon"
 
-HUN_minorities_left: "§YЭтнические§! беспорядки\n\n[HUN.GetFlag] §YВенгерское§! недовольство - §R[?HUN.hungarian_unrest]§!.\n[AUS.GetFlag] §YГерманское§! недовольство - §R[?HUN.german_unrest]§!.\n[SVK.GetFlag] §YСловацкое§! недовольство - §R[?HUN.slovak_unrest]§!.\n[SER.GetFlag] §YСербское§! недовольство - §R[?HUN.serb_unrest]§!.\n[TRS.GetFlag] §YТрансильванское§! недовольство - §R[?HUN.transylvanian_unrest]§!.\n[BAN.GetFlag] §YБанатское§! недовольство - §R[?HUN.banat_unrest]§!.\n[UKR.GetFlag] §YУкраинское§! недовольство - §R[?HUN.ukrainian_unrest]§!.\n"
+HUN_minorities_left: "§YМежнациональная§! напряжённость\n\n[HUN.GetFlag] Недовольство §Yвенгров§! — §R[?HUN.hungarian_unrest]§!.\n[AUS.GetFlag] Недовольство §Yнемцев§! — §R[?HUN.german_unrest]§!.\n[SVK.GetFlag] Недовольство §Yсловаков§! — §R[?HUN.slovak_unrest]§!.\n[SER.GetFlag] Недовольство §Yсербов§! — §R[?HUN.serb_unrest]§!.\n[TRS.GetFlag] Недовольство жителей §YТрансильвании§! — §R[?HUN.transylvanian_unrest]§!.\n[BAN.GetFlag] Недовольство жителей §YБаната§! — §R[?HUN.banat_unrest]§!.\n[CPU.GetFlag] Недовольство §Yукраинцев§! — §R[?HUN.ruthenian_unrest]§!.\n"
 
 #HUN_minorities_right: "§YEthnic§! effects\n§Y10%§! per minority\n[HUN.GetFlag] [?HUN.hungarian_stability|%R0] £stability_icon , [?HUN.hungarian_war_support|%R0] £war_support_icon \n[AUS.GetFlag] [?HUN.german_stability|%R0] £stability_icon , [?HUN.german_war_support|%R0] £war_support_icon \n[SVK.GetFlag] [?HUN.slovak_stability|%R0] £stability_icon , [?HUN.slovak_war_support|%R0] £war_support_icon \n[SER.GetFlag] [?HUN.serb_stability|%R0] £stability_icon , [?HUN.serb_war_support|%R0] £war_support_icon \n[TRS.GetFlag] [?HUN.transylvanian_stability|%R0] £stability_icon , [?HUN.transylvanian_war_support|%R0] £war_support_icon \n[BAN.GetFlag] [?HUN.banat_stability|%R0] £stability_icon , [?HUN.banat_war_support|%R0] £war_support_icon \n[UKR.GetFlag] [?HUN.ukrainian_stability|%R0] £stability_icon , [?HUN.ukrainian_war_support|%R0] £war_support_icon \n"
 
@@ -73,8 +73,8 @@ AUS_federalized_tag_social_conservative: "Австро-Венгрия"
 AUS_federalized_tag_social_conservative_DEF: "Австро-Венгрия"
 AUS_federalized_tag_social_conservative_ADJ: "Австро-Венгерск"
 
-AUS_federalized_tag_authoritarian_democrat: "Соединённый Штаты Великой Австрии"
-AUS_federalized_tag_authoritarian_democrat_DEF: "Соединённый Штаты Великой Австрии"
+AUS_federalized_tag_authoritarian_democrat: "Соединённые Штаты Великой Австрии"
+AUS_federalized_tag_authoritarian_democrat_DEF: "Соединённые Штаты Великой Австрии"
 AUS_federalized_tag_authoritarian_democrat_ADJ: "Австрийск"
 
 AUS_federalized_tag_paternal_autocrat: "Федеративное Дунайское Государство"
