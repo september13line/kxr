@@ -249,7 +249,7 @@ majors_build_some_refineries_1 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 30
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 10 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 10 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 10 }
@@ -271,7 +271,7 @@ majors_build_some_refineries_2 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 60
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 20 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 20 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 20 }
@@ -293,7 +293,7 @@ majors_build_some_refineries_3 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 90
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 30 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 30 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 30 }
@@ -315,7 +315,7 @@ majors_build_some_refineries_4 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 120
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 40 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 40 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 40 }
@@ -337,7 +337,7 @@ majors_build_some_refineries_5 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 150
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 50 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 50 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 50 }
@@ -359,7 +359,7 @@ majors_build_some_refineries_6 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 180
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 60 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 60 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 60 }
@@ -381,7 +381,7 @@ majors_build_some_refineries_7 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 210
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 70 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 70 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 70 }
@@ -403,7 +403,7 @@ majors_build_some_refineries_8 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 240
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 80 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 80 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 80 }
@@ -425,7 +425,7 @@ majors_build_some_refineries_9 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 270
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 90 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 90 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 90 }
@@ -447,7 +447,7 @@ majors_build_some_refineries_10 = {
 		has_tech = synth_oil_experiments
 		num_of_military_factories > 300
 		OR = {
-			NOT = { any_subject_country = { check_variable = { rubber > 100 } } }
+			NOT = { any_subject_country = { has_resources_in_country = { resource = rubber amount > 100 extracted = yes } } }
 			NOT = { stockpile_ratio = { archetype = convoy ratio > 100 } }
 		}
 		NOT = { rubber > 100 }

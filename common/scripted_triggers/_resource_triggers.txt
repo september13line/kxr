@@ -1,0 +1,48 @@
+has_lots_of_oil = {
+	OR = {
+		has_resources_in_country = { resource = oil amount > 30 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = oil amount > 30 extracted = yes } }
+	}
+}
+
+has_lots_of_aluminium = {
+	OR = {
+		has_resources_in_country = { resource = aluminium amount > 20 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = aluminium amount > 20 extracted = yes } }
+	}
+}
+
+has_lots_of_rubber = {
+	OR = {
+		has_resources_in_country = { resource = rubber amount > 20 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = rubber amount > 20 extracted = yes } }
+	}
+}
+
+has_lots_of_tungsten = {
+	OR = {
+		has_resources_in_country = { resource = tungsten amount > 20 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = tungsten amount > 20 extracted = yes } }
+	}
+}
+
+has_lots_of_steel = {
+	OR = {
+		has_resources_in_country = { resource = steel amount > 50 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = steel amount > 50 extracted = yes } }
+	}
+}
+
+has_lots_of_chromium = {
+	OR = {
+		has_resources_in_country = { resource = chromium amount > 20 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = chromium amount > 20 extracted = yes } }
+	}
+}
+
+has_lots_of_coal = {
+	OR = {
+		has_resources_in_country = { resource = coal amount > 20 extracted = yes }
+		any_subject_country = { has_resources_in_country = { resource = coal amount > 20 extracted = yes } }
+	}
+}

@@ -12,14 +12,14 @@
  -- =====================================================================================
  -- AGGRESSIVENESS
  -- =====================================================================================
-NDefines.NAI.AGGRESSIVENESS_CHECK_BASE = 1.5  -- vanilla 1.5 | front comparison where ai will consider aggressive stance, unless it is already then the number above is used
+NDefines.NAI.AGGRESSIVENESS_CHECK_BASE = 1.3  -- vanilla 1.5 | front comparison where ai will consider aggressive stance, unless it is already then the number above is used | [v12] go aggressive on a front at 1.3x local strength (was 1.5)
 NDefines.NAI.AGGRESSIVENESS_CHECK_EASY_TARGET = -0.5  -- vanilla -0.3 | if target nation is flagged as easy target we also adjust down the front comparison needed | [FAI]
-NDefines.NAI.AGGRESSIVENESS_CHECK_CAREFUL = 0.7  -- vanilla 0.6 | at what front strength balance do we go careful
-NDefines.NAI.AGGRESSIVENESS_CHECK_PARTLY_FORTIFIED = 6.0  -- vanilla 2.0 | if front strength balance is at or above this value versus a party fortified enemy, we do a balanced attack
-NDefines.NAI.AGGRESSIVENESS_CHECK_FULLY_FORTIFIED = 13.0  -- vanilla 10 | if front strength balance is at or above this value versus a fully fortified enemy with no weak points, we do a balanced attack instead being careful
-NDefines.NAI.AGGRESSIVENESS_CHECK_FULLY_FORTIFIED_POCKET = 7.0  -- vanilla 6 | if front strength balance is at or above this value versus a fully fortified enemy in a pocket, we do a balanced attack instead being careful
-NDefines.NAI.AGGRESSIVENESS_CHECK_PARTLY_FORTIFIED_WEAK_POINTS = 1.5  -- vanilla 0.75 | if front strength balance is at or above this value versus a party fortified enemy, we rush attack weak points; below this value, we are careful
-NDefines.NAI.AGGRESSIVENESS_BONUS_FOR_FRONTS_THAT_ARE_ON_HIGH_AGGRESSIVENESS = -0.55  -- vanilla -0.4 | AI gets a bonus to aggresiveness if it is already executing an aggressive plan (lower is more aggressive) | [FAI]
+NDefines.NAI.AGGRESSIVENESS_CHECK_CAREFUL = 0.7  -- vanilla 0.6 | at what front strength balance do we go careful | [v12] careful below 0.8x local strength (was 0.7)
+NDefines.NAI.AGGRESSIVENESS_CHECK_PARTLY_FORTIFIED = 2.0  -- vanilla 2.0 | if front strength balance is at or above this value versus a party fortified enemy, we do a balanced attack | [v3] was 6.0 | [v12] back to vanilla (was 3.0)
+NDefines.NAI.AGGRESSIVENESS_CHECK_FULLY_FORTIFIED = 10  -- vanilla 10 | if front strength balance is at or above this value versus a fully fortified enemy with no weak points, we do a balanced attack instead being careful | [v12] back to vanilla (was 13.0)
+NDefines.NAI.AGGRESSIVENESS_CHECK_FULLY_FORTIFIED_POCKET = 4  -- vanilla 6 | if front strength balance is at or above this value versus a fully fortified enemy in a pocket, we do a balanced attack instead being careful | [v12] crush fortified pockets from 4x (was 7.0)
+NDefines.NAI.AGGRESSIVENESS_CHECK_PARTLY_FORTIFIED_WEAK_POINTS = 0.9  -- vanilla 0.75 | if front strength balance is at or above this value versus a party fortified enemy, we rush attack weak points; below this value, we are careful | [v12] rush the weak points of a partly fortified line from 0.9x (was 1.5: almost never)
+NDefines.NAI.AGGRESSIVENESS_BONUS_FOR_FRONTS_THAT_ARE_ON_HIGH_AGGRESSIVENESS = -0.3  -- vanilla -0.4 | AI gets a bonus to aggresiveness if it is already executing an aggressive plan (lower is more aggressive) | [FAI] | [v3] was -0.55: less snowballing into rush mode | [v12] a front already attacking keeps going down to 1.0x (was -0.45)
 
  -- =====================================================================================
  -- RESEARCH
@@ -28,7 +28,7 @@ NDefines.NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE = 1  -- vanilla 7 | Refreshes n
 NDefines.NAI.MAX_AHEAD_RESEARCH_PENALTY = 7  -- vanilla 3 | Max ahead of time penalty AI will ever consider (this also includes BASE_YEAR_AHEAD_PENALTY_FACTOR, so not the raw time)
 NDefines.NAI.XP_RATIO_REQUIRED_TO_RESEARCH_WITH_XP = 3.0  -- vanilla 2.0 | AI will at least need this amount of xp compared to cost of a tech to reserch it with XP
 NDefines.NAI.RESEARCH_WITH_XP_AI_WEIGHT_MULT = 1.5  -- vanilla 1.2 | AI will bump score of a research with this mult if it can use XP
-NDefines.NAI.RESEARCH_NEW_WEIGHT_FACTOR = 0.5                -- vanilla 0.5 | impact of unexplored tech weights; higher = more random exploration
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NAI.RESEARCH_NEW_WEIGHT_FACTOR = 0.5                -- vanilla 0.5 | impact of unexplored tech weights; higher = more random exploration
 NDefines.NAI.RESEARCH_AHEAD_OF_TIME_FACTOR = 5.0  -- vanilla 4.0 | To which extent AI should care about ahead of time penalties to research
 NDefines.NAI.RESEARCH_BASE_DAYS = 60  -- vanilla 60 | AI adds a base number of days when weighting completion time for techs to ensure it doesn't only research quick techs
 NDefines.NAI.RESEARCH_YEARS_BEHIND_FACTOR = 0.3  -- vanilla 0.2 | To which extent AI should care about not falling behind (i.e. increase weight for old tech) | [FAI]
@@ -43,7 +43,7 @@ NDefines.NAI.RESEARCH_BONUS_FACTOR = 2.0  -- vanilla 5.0 | To which extent AI sh
 NDefines.NAI.EASY_TARGET_FRONT_IMPORTANCE = 5.0  -- vanilla 7.5 | How much extra focus the AI should put on who it considers to be the easiest target.
 NDefines.NAI.MAIN_ENEMY_FRONT_IMPORTANCE = 4.0  -- vanilla 4.0 | How much extra focus the AI should put on who it considers to be its current main enemy.
 
-NDefines.NAI.ASSIGN_TANKS_TO_WAR_FRONT = 60.0  -- vanilla 6.0 | Scoring factor for assigning divisions with 'role = armor' or 'front_role_override = offence' to active war fronts | [FAI] [SUPERCHARGER]
+NDefines.NAI.ASSIGN_TANKS_TO_WAR_FRONT = 5.0  -- vanilla 6.0 | Scoring factor for assigning divisions with 'role = armor' or 'front_role_override = offence' to active war fronts | [FAI] [SUPERCHARGER] | [v13] was 60.0: score is capped at 5, so 5 keeps every front ranked; 60 hit the cap almost everywhere
 NDefines.NAI.ASSIGN_TANKS_TO_NON_WAR_FRONT = 0.1  -- vanilla 0.4 | Scoring factor for assigning divisions with 'role = armor' or 'front_role_override = offence' to non-war fronts | [FAI]
 NDefines.NAI.ASSIGN_TANKS_TO_MOUNTAINS = -20  -- vanilla -6.0 | factor for assigning tank divisions to fronts with mountains (proportional to how much of that terrain type)
 NDefines.NAI.ASSIGN_TANKS_TO_JUNGLE = -20  -- vanilla -6.0 | factor for assigning tank divisions to fronts with jungle (proportional to how much of that terrain type)
@@ -51,8 +51,8 @@ NDefines.NAI.ASSIGN_MOUNTAINEERS_TO_MOUNTAINS = 50.0  -- vanilla 10.0 | factor f
 
 NDefines.NAI.UPDATE_SUPPLY_MOTORIZATION_FREQUENCY_HOURS = 20  -- vanilla 52; | Check if activating motorization would improve supply situation this often. | [FAI]
 
-NDefines.NAI.CANCEL_COMBAT_DISADVANTAGE_RATIO = 1.35  -- vanilla 1.5 | If the enemy's advantage ratio over us during (normal) combat is more than <value>, allow canceling the attack | [FAI]
-NDefines.NAI.CANCEL_COMBAT_MIN_DURATION_HOURS = 48  -- vanilla 48 | Only allow cancelling (normal) combat if at least <value> hours have passed | [FAI v2] restored to vanilla: allowed to bail from hopeless fights a day earlier
+NDefines.NAI.CANCEL_COMBAT_DISADVANTAGE_RATIO = 1.3  -- vanilla 1.5 | If the enemy's advantage ratio over us during (normal) combat is more than <value>, allow canceling the attack | [FAI]
+NDefines.NAI.CANCEL_COMBAT_MIN_DURATION_HOURS = 24  -- vanilla 48 | Only allow cancelling (normal) combat if at least <value> hours have passed | [FAI v2] restored to vanilla: allowed to bail from hopeless fights a day earlier
 NDefines.NAI.CANCEL_INVASION_COMBAT_DISADVANTAGE_RATIO = 3.0  -- vanilla 3.5 | If the enemy's advantage ratio over us during invasion combat is more than <value>, allow canceling the attack | [FAI]
 NDefines.NAI.CANCEL_INVASION_COMBAT_MIN_DURATION_HOURS = 168  -- vanilla 720 | Only allow cancelling invasion combat if at least <value> hours have passed | [FAI]
 
@@ -66,12 +66,12 @@ NDefines.NAI.FORTIFIED_MIN_ORG_FACTOR_TO_CONSIDER_A_FRONT_FORTIFIED = 0.55  -- v
 NDefines.NAI.DYNAMIC_STRATEGIES_THREAT_FACTOR = 8.0  -- vanilla 4.0 | How much threat generated by other countries effects generated strategies
 NDefines.NAI.BASE_DISTANCE_TO_CARE = 400.0  -- vanilla 600.0 | Countries that are too far away are less interesting in diplomacy
 
-NDefines.NAI.FRONT_EVAL_UNIT_ACCURACY = 3.0  -- vanilla 1.0 | scale how stupid ai will act on fronts. 0 is potato | [FAI] [SUPERCHARGER]
+NDefines.NAI.FRONT_EVAL_UNIT_ACCURACY = 1.0  -- vanilla 1.0 | scale how stupid ai will act on fronts. 0 is potato | [FAI] [SUPERCHARGER]
 NDefines.NAI.FRONT_EVAL_PERCENT_TO_ASSIST_ALLY_FRONT = 0.5  -- vanilla 0.5 | percentage of how many units the AI thinks it should have compared to an ally before considering sending units | [FAI v2] UNCHANGED, documented as A/B test lever for the ally-front bug: comment direction is ambiguous and no reliable community documentation exists -- do not tune blind
-NDefines.NAI.PLAN_STEP_COST_LIMIT = 200  -- vanilla 9 | When stepping to draw a plan this cost makes it break if it hits hard terrain (multiplied by number of desired steps) | [FAI] [SUPERCHARGER]
+NDefines.NAI.PLAN_STEP_COST_LIMIT = 15  -- vanilla 9 | When stepping to draw a plan this cost makes it break if it hits hard terrain (multiplied by number of desired steps) | [FAI] [SUPERCHARGER] | [v3] was 200: plans stop drawing arrows straight through mountains and rivers
 NDefines.NAI.PLAN_STEP_COST_LIMIT_REDUCTION = 2  -- vanilla 3 | Cost limit is reduced per iteration, making hard terrain less likely to be crossed the further into enemy territory it is | [FAI]
-NDefines.NAI.PLAN_ATTACK_DEPTH_FACTOR = 0.25  -- vanilla 0.5 | Factor applied to size or enemy being attacked. | [FAI]
-NDefines.NAI.MIN_AI_UNITS_PER_TILE_FOR_STANDARD_COHESION = 2.5  -- vanilla 1.5 | How many units should we have for each tile along a front in order to switch to standard cohesion (less moving around)
+NDefines.NAI.PLAN_ATTACK_DEPTH_FACTOR = 0.5  -- vanilla 0.5 | Factor applied to size or enemy being attacked. | [FAI]
+NDefines.NAI.MIN_AI_UNITS_PER_TILE_FOR_STANDARD_COHESION = 1.5  -- vanilla 1.5 | How many units should we have for each tile along a front in order to switch to standard cohesion (less moving around)
 
 NDefines.NAI.FRONT_CUTOFF_MIN_EDGE_PROXIMITY = 1  -- vanilla 2 | Minimum number of provinces to the front edge to determine for cutoff oportunity.
 NDefines.NAI.FRONT_BULGE_RATIO_LOWER_CUTOFF = 0.85  -- vanilla 0.95 | If local bulginess drops below this, a point of interest is found | [FAI]
@@ -84,36 +84,35 @@ NDefines.NAI.ASSIGN_DEFENSE_ARMY_DEFENSE_FACTOR = 3.0  -- vanilla 3.0 | Importan
 NDefines.NAI.ASSIGN_DEFENSE_ARMY_ENTRENCHMENT_FACTOR = 2.0  -- vanilla 2.0 | Importance of unit's ARMY_ENTRENCHMENT stat when assigning to an area defense order
 NDefines.NAI.ASSIGN_DEFENSE_TEMPLATE_CLASS_SCORE = 3.0  -- vanilla 3.0 | Importance of unit's AI template class (AREA_DEFENSE, CAVALRY) when assigning to an area defense order
 NDefines.NAI.ASSIGN_INVASION_AMPHIBIOUS_ATTACK_FACTOR = 50.0  -- vanilla 50.0 | Importance of unit's amphibious attack adjuster when assigning to an invasion order
-NDefines.NAI.ORDER_ASSIGNMENT_DISTANCE_FACTOR = 100.0  -- vanilla 100.0 | When the AI assigns units to orders, how much should distance be taken into account?
+NDefines.NAI.ORDER_ASSIGNMENT_DISTANCE_FACTOR = 5.0  -- vanilla 2.0 | When the AI assigns units to orders, how much should distance be taken into account?
 NDefines.NAI.UNIT_ASSIGNMENT_STATS_IMPORTANCE = 2.0  -- vanilla 3.0 | Stats score for units are multiplied by this when the AI is deciding which front they should be assigned to
 
-NDefines.NAI.ASSIGN_FRONT_TERRAIN_ATTACK_FACTOR = 0.1  -- vanilla 3.0 | Importance of unit's terrain adjusted attack stat when assigning to a front
-NDefines.NAI.ASSIGN_FRONT_TERRAIN_DEFENSE_FACTOR = 0.1  -- vanilla 1.0 | Importance of unit's terrain adjusted defense stat when assigning to a front
-NDefines.NAI.ASSIGN_FRONT_TERRAIN_MOVEMENT_FACTOR = 0.1  -- vanilla 2.0 | Importance of unit's terrain adjusted movement stat when assigning to a front
+NDefines.NAI.ASSIGN_FRONT_TERRAIN_ATTACK_FACTOR = 3.0  -- vanilla 3.0 | Importance of unit's terrain adjusted attack stat when assigning to a front
+NDefines.NAI.ASSIGN_FRONT_TERRAIN_DEFENSE_FACTOR = 1.0  -- vanilla 1.0 | Importance of unit's terrain adjusted defense stat when assigning to a front
+NDefines.NAI.ASSIGN_FRONT_TERRAIN_MOVEMENT_FACTOR = 2.0  -- vanilla 2.0 | Importance of unit's terrain adjusted movement stat when assigning to a front
 NDefines.NAI.ASSIGN_DEFENSE_TERRAIN_ATTACK_FACTOR = 0.5  -- vanilla 0.5 | Importance of unit's terrain adjusted attack stat when assigning to an area defense order
 NDefines.NAI.ASSIGN_DEFENSE_TERRAIN_DEFENSE_FACTOR = 4.0  -- vanilla 4.0 | Importance of unit's terrain adjusted defense stat when assigning to an area defense order
 NDefines.NAI.ASSIGN_DEFENSE_TERRAIN_MOVEMENT_FACTOR = 0.5  -- vanilla 0.5 | Importance of unit's terrain adjusted movement stat when assigning to an area defense order
 
 NDefines.NAI.ENEMY_FORTIFICATION_FACTOR_FOR_FRONT_REQUESTS = 1.0  -- vanilla 2.0 | front unit request factor at max enemy fortification
-NDefines.NAI.ENEMY_FORTIFICATION_FACTOR_FOR_FRONT_REQUESTS_MAX = 0.1  -- vanilla 0.7 | max factor that can be added by enemy fortification
 NDefines.NAI.AI_FRONT_MOVEMENT_FACTOR_FOR_READY = 0.25  -- vanilla 0.25 | If less than this fraction of units on a front is moving, AI sees it as ready for action
 
 NDefines.NAI.DIVISION_SUPPLY_RATIO_TO_MOTORIZE = 0.90  -- vanilla 0.80 | If supply ratio is less than this, consider motorizing any applicable nearby supply hub
 NDefines.NAI.ENTRENCHMENT_WEIGHT = 5.0  -- vanilla 2.0 | AI should favour units with less entrenchment when assigning units around.
-NDefines.NAI.MAX_MICRO_ATTACKS_PER_ORDER = 10  -- vanilla 3 | AI goes through its orders and checks if there are situations to take advantage of
+NDefines.NAI.MAX_MICRO_ATTACKS_PER_ORDER = 5  -- vanilla 3 | AI goes through its orders and checks if there are situations to take advantage of | [v13] was 10: fewer scattered one-division attacks
 NDefines.NAI.MICRO_POCKET_SIZE = 8  -- vanilla 4 | Pockets with a size equal to or lower than this will be mocroed by the AI, for efficiency.
-NDefines.NAI.POCKET_DISTANCE_MAX = 6000  -- vanilla 40000 | shortest square distance we bother about chasing pockets
+NDefines.NAI.POCKET_DISTANCE_MAX = 20000  -- vanilla 40000 | shortest square distance we bother about chasing pockets | [v3] was 6000: chases pockets further away
 
-NDefines.NAI.MIN_PLAN_VALUE_TO_MICRO_INACTIVE = 0.0  -- vanilla 0.25 | The AI will not consider members of groups which plan is not activated AND evaluates lower than this.
+NDefines.NAI.MIN_PLAN_VALUE_TO_MICRO_INACTIVE = 0.15  -- vanilla 0.25 | The AI will not consider members of groups which plan is not activated AND evaluates lower than this. | [v3] was 0.0
 NDefines.NAI.FRONT_UNITS_CAP_FACTOR = 13.0  -- vanilla 15.0 | A factor applied to total front size and supply use. Primarily effects small fronts
 NDefines.NAI.RAIDS_CREATE_FREQUENCY_DAYS = 20  -- vanilla 7 | How often will AI run its raid creation logic. Lowering this number may decrease performance.
 NDefines.NAI.RAIDS_COMMAND_POWER_CAP_TO_CREATE = 150.0  -- vanilla 60.0 | The AI will only try to create new raids if the command power cap is at least this.
 NDefines.NAI.COMMAND_POWER_BEFORE_SPEND_ON_TRAITS = 10.0  -- vanilla 30.0
 
-NDefines.NAI.PLAN_FRONT_SECTION_MAX_LENGTH = 8                    -- vanilla 10
-NDefines.NAI.PLAN_FRONT_SECTION_MIN_LENGTH = 3                     -- vanilla 5
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NAI.PLAN_FRONT_SECTION_MAX_LENGTH = 8                    -- vanilla 10
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NAI.PLAN_FRONT_SECTION_MIN_LENGTH = 3                     -- vanilla 5
 
-NDefines.NAI.MANPOWER_RATIO_CAREFULNESS_THRESHOLD = 0.15  -- vanilla 0.05 | if manpower ratio (available/used-by-army) is less than this, start being more careful with plan execution (i.e. don't throw your men into the meat grinder if you're running out of manpower) | [FAI]
+NDefines.NAI.MANPOWER_RATIO_CAREFULNESS_THRESHOLD = 0.08  -- vanilla 0.05 | if manpower ratio (available/used-by-army) is less than this, start being more careful with plan execution (i.e. don't throw your men into the meat grinder if you're running out of manpower) | [FAI] | [v12] was 0.15
 NDefines.NAI.DEFAULT_SUPPLY_TRUCK_BUFFER_RATIO = 2.0  -- vanilla 1.5 | ai will set to truck buffer ratio to this. can be modified by wanted_supply_trucks min_wanted_supply_trucks ai strats | [FAI]
 
  -- =====================================================================================
@@ -128,32 +127,32 @@ NDefines.NAI.MIN_SUPPLY_USE_SANITY_CAP = 150  -- vanilla 100 | Ignore supply cap
  -- =====================================================================================
  -- Org thresholds: vanilla WEAK 0.25 / NORMAL 0.35 / STRONG 0.75
 NDefines.NAI.ORG_UNIT_WEAK = 0.3  -- vanilla 0.25 | Organization % for unit to be considered weak | [FAI]
-NDefines.NAI.ORG_UNIT_NORMAL = 0.50  -- vanilla 0.35 | Organization % for unit to be considered normal | [FAI]
+NDefines.NAI.ORG_UNIT_NORMAL = 0.40  -- vanilla 0.35 | Organization % for unit to be considered normal | [FAI]
 NDefines.NAI.ORG_UNIT_STRONG = 0.75  -- vanilla 0.75 | Organization % for unit to be considered strong
 
  -- Str thresholds: vanilla WEAK 0.30 / NORMAL 0.40 / STRONG 0.70
 NDefines.NAI.STR_UNIT_WEAK = 0.4  -- vanilla 0.30 | Strength (equipment) % for unit to be considered weak | [FAI]
-NDefines.NAI.STR_UNIT_NORMAL = 0.6  -- vanilla 0.4 | Strength (equipment) % for unit to be considered normal | [FAI]
+NDefines.NAI.STR_UNIT_NORMAL = 0.50  -- vanilla 0.4 | Strength (equipment) % for unit to be considered normal | [FAI]
 NDefines.NAI.STR_UNIT_STRONG = 0.75  -- vanilla 0.70 | Strength (equipment) % for unit to be considered strong | [FAI]
 
  -- Plan attack minimum org thresholds by aggression mode (HIGH=aggressive, MED=balanced, LOW=careful)
  -- Note: these affect both AI and player battleplanner
-NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_HIGH = 0.35  -- vanilla 0.45 | [FAI v2] anti-suicide floor: delays attacks until org recovers, never creates passivity
-NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_MED = 0.45  -- vanilla 0.7 | (LOW,MED,HIGH) corresponds to the plan execution agressiveness level. | [FAI v2]
-NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_LOW = 0.60  -- vanilla 0.85 | Minimum org % for a unit to actively attack an enemy unit when executing a plan
+NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_HIGH = 0.50  -- vanilla 0.45 | [FAI v2] anti-suicide floor: delays attacks until org recovers, never creates passivity | [v3] anti-suicide floor raised toward vanilla 0.45: attacks wait for org
+NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_MED = 0.65  -- vanilla 0.7 | (LOW,MED,HIGH) corresponds to the plan execution agressiveness level. | [FAI v2] | [v3] raised toward vanilla 0.7
+NDefines.NAI.PLAN_ATTACK_MIN_ORG_FACTOR_LOW = 0.80  -- vanilla 0.85 | Minimum org % for a unit to actively attack an enemy unit when executing a plan | [v3] raised toward vanilla 0.85
 
-NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_HIGH = 0.5  -- vanilla 0.30
-NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_MED = 0.6  -- vanilla 0.50
-NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_LOW = 0.75  -- vanilla 0.60 | Minimum strength for a unit to actively attack an enemy unit when executing a plan
+NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_HIGH = 0.35  -- vanilla 0.30 | [v12] aggressive: down to 35% (was 0.5)
+NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_MED = 0.5  -- vanilla 0.50 | [v12] balanced: down to 50% (was 0.6)
+NDefines.NAI.PLAN_ATTACK_MIN_STRENGTH_FACTOR_LOW = 0.65  -- vanilla 0.60 | Minimum strength for a unit to actively attack an enemy unit when executing a plan | [v12] careful: divisions attack down to 65% strength (was 0.75)
 
-NDefines.NAI.GARRISON_FRACTION = 0.0  -- vanilla 0.0 | How large part of a front should always be holding the line rather than advancing at the enemy | [FAI] [RISKY]
+NDefines.NAI.GARRISON_FRACTION = 0.1  -- vanilla 0.0 | How large part of a front should always be holding the line rather than advancing at the enemy | [FAI] [RISKY] -- raised 0.0->0.1: keeps a holding reserve so the more aggressive cascade doesn't dissolve its own line and get counter-encircled
 NDefines.NAI.LOCATION_BALANCE_TO_ADVANCE = 0.1  -- vanilla 0.0 | Limit on location strength balance between country and enemy for unit to dare to move forward.
 
  -- =====================================================================================
  -- CAREFUL AI MODE OVERRIDES
  -- =====================================================================================
-NDefines.NAI.PLAN_EXECUTE_CAREFUL_LIMIT = 5  -- vanilla 25 | When looking for an attack target, this score limit is required in the battle plan to consider province for attack | [FAI]
-NDefines.NAI.PLAN_EXECUTE_CAREFUL_MAX_FORT = 3  -- vanilla 5 | If execution mode is set to careful, units will not attack provinces with fort levels greater than or equal to this | [FAI]
+-- [v3] removed: NDefines.NAI.PLAN_EXECUTE_CAREFUL_LIMIT = 5  -- vanilla 25 | When looking for an attack target, this score limit is required in the battle plan to consider province for attack | [FAI]  -- wrong namespace (vanilla key is NMilitary) so it never applied; moving it would make careful mode far more aggressive, so vanilla 25 stays
+-- [v7] back to vanilla 5 (careful mode refused every fort level 3+ province once v3 made this line load): NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_MAX_FORT = 3  -- vanilla 5 | If execution mode is set to careful, units will not attack provinces with fort levels greater than or equal to this | [FAI] | [v3] namespace fixed (was NAI, never applied)
 
  -- =====================================================================================
  -- BATTLEPLANNER — ATTACK SCORING & PROVINCE IMPORTANCE
@@ -161,26 +160,26 @@ NDefines.NAI.PLAN_EXECUTE_CAREFUL_MAX_FORT = 3  -- vanilla 5 | If execution mode
 NDefines.NMilitary.PLAN_BLITZ_OPTIMISM = 0.3  -- vanilla 0.2 | Additional combat balance value in favor of blitzing side when considering targets (not a combat bonus, just offsets planning) | [FAI v2] 0.4->0.3: inflated odds were the bait/stacked-province suicide contributor
 NDefines.NMilitary.MIN_BALANCE_SCORE_TO_PROCEED_ATTACK = 0.25  -- vanilla 0.2 | --A combat balance score of less than this will prevent auto attacking | [FAI]
 
-NDefines.NMilitary.PLAN_SPREAD_ATTACK_WEIGHT = 300.0  -- vanilla 12.0 | The higher the value, the less it should crowd provinces with multiple attacks. | [FAI]
-NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 20  -- vanilla 2 | The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces | [FAI]
-NDefines.NMilitary.FRONTLINE_EXPANSION_FACTOR = 0.0  -- vanilla 0.6 | When attacking along a frontline, how much should units spread out as they advance. 0.0 means head (more or less) directly to the drawn frontline, with no distractions | [FAI]
+NDefines.NMilitary.PLAN_SPREAD_ATTACK_WEIGHT = 3.0  -- vanilla 12.0 | The higher the value, the less it should crowd provinces with multiple attacks. | [FAI] | [v3] was 300: lets the AI stack attacks on one province to break through | [v13] was 12.0: stack attacks on one province; never below 1; also affects player battle plans
+NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 5  -- vanilla 2 | The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces | [FAI]
+NDefines.NMilitary.FRONTLINE_EXPANSION_FACTOR = 0.4  -- vanilla 0.6 | When attacking along a frontline, how much should units spread out as they advance. 0.0 means head (more or less) directly to the drawn frontline, with no distractions | [FAI] | [v3] was 0.0: units spread along the advance so flanks close pockets
 NDefines.NMilitary.FRONT_MIN_PATH_TO_REDEPLOY = 4  -- vanilla 8 | If a units path is at least this long to reach its front location, it will strategically redeploy. | [FAI]
 
-NDefines.NAI.PLAN_MIN_SIZE_FOR_FALLBACK = 5000  -- vanilla 50 | A country with less provinces than this will not draw fallback plans, but rather station their troops along the front | [FAI]
-NDefines.NAI.FALLBACK_LOSING_FACTOR = 1.0  -- vanilla 1.0 | The lower this number, the longer the AI will hold the line before sending them to the fallback line
+NDefines.NAI.PLAN_MIN_SIZE_FOR_FALLBACK = 50  -- vanilla 50 | A country with less provinces than this will not draw fallback plans, but rather station their troops along the front | [FAI]
+NDefines.NAI.FALLBACK_LOSING_FACTOR = 1.0  -- vanilla 1.0 | The lower this number, the longer the AI will hold the line before sending them to the fallback line | [v3] was 1.0: hold the line longer before falling back
 
  -- Front province importance — VP tiers
-NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 4.0      -- vanilla 4.0
-NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA = 6.0   -- vanilla 6.0
-NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 20.0    -- vanilla 20.0
+--NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 4.0      -- vanilla 4.0 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA = 6.0   -- vanilla 6.0 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 20.0    -- vanilla 20.0 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
 
  -- Front province importance — infrastructure
-NDefines.NMilitary.PLAN_PROVINCE_PORT_BASE_IMPORTANCE = 15.0       -- vanilla 9.0 | [FAI] raised port importance significantly
-NDefines.NMilitary.PLAN_PROVINCE_PORT_LEVEL_FACTOR = 0.5           -- vanilla 0.5
-NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_BASE_IMPORTANCE = 3.0    -- vanilla 3.0
-NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_POPULATED_FACTOR = 1.5   -- vanilla 1.5
-NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_LEVEL_FACTOR = 0.25      -- vanilla 0.25
-NDefines.NMilitary.PLAN_PROVINCE_RESISTANCE_BASE_IMPORTANCE = 10.0 -- vanilla 10.0
+--NDefines.NMilitary.PLAN_PROVINCE_PORT_BASE_IMPORTANCE = 15.0       -- vanilla 9.0 | [FAI] raised port importance significantly | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_PORT_LEVEL_FACTOR = 0.5           -- vanilla 0.5 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_BASE_IMPORTANCE = 3.0    -- vanilla 3.0 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_POPULATED_FACTOR = 1.5   -- vanilla 1.5 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_AIRFIELD_LEVEL_FACTOR = 0.25      -- vanilla 0.25 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
+--NDefines.NMilitary.PLAN_PROVINCE_RESISTANCE_BASE_IMPORTANCE = 10.0 -- vanilla 10.0 | [v3] commented out: no such key in the game defines (vanilla spells these PLAN_PORVINCE_, set below)
 
  -- =====================================================================================
  -- BATTLEPLANNER — AREA DEFENSE PROVINCE SCORING
@@ -221,7 +220,7 @@ NDefines.NMilitary.PLAN_AREA_DEFENSE_COAST_NO_FORT_IMPORTANCE = 1.1  -- vanilla 
 
  -- Unit stickiness and distribution
 NDefines.NMilitary.PLAN_STICKINESS_FACTOR = 95.0  -- vanilla 100.0 | Factor used in unitcontroller when prioritizing units for locations
-NDefines.NMilitary.PLAN_STICKINESS_IGNORE_STACK_LIMIT = 1          -- vanilla 0 | [FAI] players can override stack limit priority
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NMilitary.PLAN_STICKINESS_IGNORE_STACK_LIMIT = 1          -- vanilla 0 | [FAI] players can override stack limit priority
 
 NDefines.NMilitary.PLAN_PROVINCE_PRIO_DISTRIBUTION_MIN = 0.7  -- vanilla 0.7 | Lowest fraction of divisions that will be distributed based on province priority
 NDefines.NMilitary.PLAN_PROVINCE_PRIO_DISTRIBUTION_MAX = 1.0  -- vanilla 1.0 | Highest fraction of divisions that will be distributed based on province priority
@@ -229,9 +228,9 @@ NDefines.NMilitary.PLAN_PROVINCE_PRIO_DISTRIBUTION_DPP_HIGH = 4.0  -- vanilla 3.
 NDefines.NMilitary.PLAN_PROVINCE_PRIO_DISTRIBUTION_DPP_LOW = 1.5  -- vanilla 2.0 | At what divisions per province should we use PLAN_PROVINCE_PRIO_DISTRIBUTION_MAX
 
  -- Supply check per execution mode (careful/balanced/rush/skip/weak rush)
-NDefines.NMilitary.PLAN_EXECUTE_SUPPLY_CHECK = { 1.0, 0.0, 0.0, 1.0, 0.0 }  -- vanilla { 1.0, 0.0, 0.0, 1.0, 0.0 } | for each execution mode how careful should we be with supply (1.0 means full required supply available, zero is no limit).
+NDefines.NMilitary.PLAN_EXECUTE_SUPPLY_CHECK = { 1.0, 0.2, 0.0, 1.0, 0.1 }  -- vanilla { 1.0, 0.0, 0.0, 1.0, 0.0 } | for each execution mode how careful should we be with supply (1.0 means full required supply available, zero is no limit). | [v7] was { 1.0, 0.5, 0.2, 1.0, 0.35 }: balanced attacks needed half supply, which froze low-supply fronts such as China
 
-NDefines.NMilitary.PLAN_MAX_PROGRESS_TO_JOIN = 0.35  -- vanilla 0.50 | If Lower progress than this, probably needs support
+NDefines.NMilitary.PLAN_MAX_PROGRESS_TO_JOIN = 0.6  -- vanilla 0.50 | If Lower progress than this, probably needs support | [v13] was 0.35: keep joining a battle for longer; also affects player battle plans
 NDefines.NMilitary.PLAN_PORVINCE_AIRFIELD_LEVEL_FACTOR = 0.25  -- vanilla 0.25 | Bonus factor for airfield level
 
  -- =====================================================================================
@@ -240,10 +239,10 @@ NDefines.NMilitary.PLAN_PORVINCE_AIRFIELD_LEVEL_FACTOR = 0.25  -- vanilla 0.25 |
 --NDefines.NAI.ATTACK_HEAVILY_DEFENDED_LIMIT = 0.8  -- vanilla 0.5 | AI will not launch attacks against heavily defended fronts unless they consider to have this level of advantage (1.0 = 100%)
 NDefines.NAI.PLAN_VALUE_FORTIFICATION_LEVEL_MAX_PENALTY = -0.6  -- vanilla -0.5 | --Max plan value penalty from fortification. This is scaled by number of provinces along a frontline, over the number which exceed the fort value value above
 NDefines.NAI.FORT_LEVEL_TO_CONSIDER_HIGHLY_FORTIFIED = 1  -- vanilla 1 | Provinces above this level of fortification will be considered highly fortified by plan evaluation | [FAI]
-NDefines.NMilitary.MICRO_POCKET_SIZE = 8  -- vanilla 4 | Pockets with a size equal to or lower than this will be mocroed by the AI, for efficiency. | [FAI]
+-- [v3] removed duplicate (the real key is NAI.MICRO_POCKET_SIZE, set above): NDefines.NMilitary.MICRO_POCKET_SIZE = 8  -- vanilla 4 | Pockets with a size equal to or lower than this will be mocroed by the AI, for efficiency. | [FAI]
 
-NDefines.NAI.PLAN_ACTIVATION_SUPERIORITY_AGGRO = 6.0  -- vanilla 1.0 | How aggressive a country is in activating a plan based on how superiour their force is.
-NDefines.NAI.PLAN_VALUE_TO_EXECUTE = -0.15  -- vanilla -0.5 | AI will typically avoid carrying out a plan it below this value (0.0 is considered balanced).
+NDefines.NAI.PLAN_ACTIVATION_SUPERIORITY_AGGRO = 1.5  -- vanilla 1.0 | How aggressive a country is in activating a plan based on how superiour their force is. | [v3] was 6.0: plans no longer fire on thin superiority | [v7] 2.0 -> 3.0: plans activate on a smaller edge again | [v13] was 3.0: use more of the planning bonus before attacking
+NDefines.NAI.PLAN_VALUE_TO_EXECUTE = -0.35  -- vanilla -0.5 | AI will typically avoid carrying out a plan it below this value (0.0 is considered balanced). | [v12] press execute on plans down to -0.35 (was -0.15: the game almost never pressed)
 NDefines.NAI.SCARY_LEVEL_AVERAGE_DEFENSE = -0.6  -- vanilla -0.7 | average front defense modifier to make it consider it as a PITA to go for
 
  -- =====================================================================================
@@ -263,7 +262,7 @@ NDefines.NMilitary.COMBAT_VALUE_STR_IMPORTANCE = 1.0  -- vanilla 1 | Multiplier 
 NDefines.NMilitary.SOFT_ATTACK_TARGETING_FACTOR = 1.15  -- vanilla 1.0 | How much we care about potential soft attacks when evaluating priority combat target | [FAI]
 NDefines.NMilitary.HARD_ATTACK_TARGETING_FACTOR = 1.35  -- vanilla 1.2 | How much we care about potential hard attacks when evaluating priority combat target | [FAI]
 
-NDefines.NAI.RESERVE_TO_COMMITTED_BALANCE = 0.2  -- vanilla 0.3 | How many reserves compared to number of committed divisions in a combat (1.0 = as many as reserves as committed) | [FAI]
+NDefines.NAI.RESERVE_TO_COMMITTED_BALANCE = 0.5  -- vanilla 0.3 | How many reserves compared to number of committed divisions in a combat (1.0 = as many as reserves as committed) | [FAI] | [v13] was 0.2: reinforce big battles more readily
 
  -- =====================================================================================
  -- ENCIRCLEMENT DISCOVERY
@@ -279,7 +278,7 @@ NDefines.NAI.DIVISION_MATCH_ROLE_BOOST_FACTOR = 1.5  -- vanilla 1.2 | When findi
  -- UNIT ASSIGNMENT & FRONT REASSIGNMENT
  -- =====================================================================================
 --NDefines.NAI.REVISITED_PROV_BOOST_FACTOR = 9  -- vanilla 4 | When the AI picks units for a front, it prioritises units already nearby. | [FAI]
---NDefines.NAI.REASSIGN_TO_ANOTHER_FRONT_IF_IN_COMBAT_FACTOR = 0.15  -- vanilla 0.2 | Factor for reassigning to another front if in combat. 0.0 < X < 1.0 means reluctant, X > 1.0 means want to. | [FAI]
+NDefines.NAI.REASSIGN_TO_ANOTHER_FRONT_IF_IN_COMBAT_FACTOR = 0.1  -- vanilla 0.2 | Factor for reassigning to another front if in combat. 0.0 < X < 1.0 means reluctant, X > 1.0 means want to. | [v4] units in contact are rarely pulled out
 NDefines.NAI.REASSIGN_TO_ANOTHER_FRONT_FACTOR = 0.4  -- vanilla 0.5 | Factor for reassigning to another front. 0.0 < X < 1.0 means reluctant, X > 1.0 means want to. | [FAI]
 NDefines.NAI.PLAN_VALUE_BONUS_FOR_MOVING_UNITS = 0.45  -- vanilla 0.35 | AI plans gets a bonus when units are not moving and ready to fight | [FAI]
 --NDefines.NAI.AI_PREFERRED_TACTIC_WEEKLY_CHANGE_CHANCE = 0.10  -- vanilla 0.05 | Chance for AI to select a new preferred tactic if they don't have one selected | [FAI]
@@ -325,49 +324,49 @@ NDefines.NAI.ARMY_LEADER_ASSIGN_DEFENSE_PLANNING_SKILL_FACTOR = 5  -- vanilla 3 
 ---THE PEEEEER
 NDefines.NAI.AIFC_UPDATE_FREQUENCY_DAYS = 3			-- vanilla 5
 
-NDefines.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 8.0
+NDefines.NAI.AIFC_UNIT_NUDGE_FREQUENCY_DAYS = 15  -- vanilla 15 | [v3] namespace fixed (was missing NAI, never applied) | [v4] back to vanilla: v3 made the old 8 load for the first time and divisions were swapped out of line too often
 
-NDefines.NAI.AIFC_PATH_MAX_COST = 5
+NDefines.NAI.AIFC_PATH_MAX_COST = 7.0  -- | [v13] was 5: vanilla reach; higher can stutter
 NDefines.NAI.AIFC_TARGET_SUPPLY_HUB_BASE_SCORE = 25.0
 NDefines.NAI.AIFC_TARGET_NAVAL_BASE_BASE_SCORE = 15.0
 NDefines.NAI.AIFC_TARGET_NAVAL_BASE_SCORE_PER_LEVEL = 2.0
-NDefines.NAI.AIFC_PATH_COST_TRN_MOUNTAINS = 1.5
-NDefines.NAI.AIFC_PATH_COST_TRN_MARSH = 1.5
-NDefines.NAI.AIFC_PATH_COST_TRN_PLAINS = 1.2
-NDefines.NAI.AIFC_PATH_COST_TRN_FOREST = 1.5
+NDefines.NAI.AIFC_PATH_COST_TRN_MOUNTAINS = 3.5  -- | [v13] was 1.5: go around mountains
+NDefines.NAI.AIFC_PATH_COST_TRN_MARSH = 3.5  -- | [v13] was 1.5: go around marsh
+NDefines.NAI.AIFC_PATH_COST_TRN_PLAINS = 0.8  -- | [v13] was 1.2: reach deeper over open ground
+NDefines.NAI.AIFC_PATH_COST_TRN_FOREST = 1.3  -- | [v13] was 1.5: go around forest
 NDefines.NAI.AIFC_PATH_COST_TRN_URBAN = 1.00
-NDefines.NAI.AIFC_PATH_COST_ADJ_RIVER = 1.5
-NDefines.NAI.AIFC_PATH_COST_ADJ_RIVER_LARGE = 2
-NDefines.NAI.AIFC_PATH_COST_RAILWAY_CONNECTION = 0.90
-NDefines.NAI.AIFC_PATH_COST_HAS_SUPPLY_HUB = 0.70
+NDefines.NAI.AIFC_PATH_COST_ADJ_RIVER = 2.0  -- | [v13] was 1.5: avoid river crossings
+NDefines.NAI.AIFC_PATH_COST_ADJ_RIVER_LARGE = 3.0  -- | [v13] was 2: avoid large river crossings
+NDefines.NAI.AIFC_PATH_COST_RAILWAY_CONNECTION = 0.7  -- | [v13] was 0.90: follow railways, so supply can follow
+NDefines.NAI.AIFC_PATH_COST_HAS_SUPPLY_HUB = 0.5  -- | [v13] was 0.70: route through supply hubs
 
-NDefines.NAI.AIFC_TARGET_SHORT_PATH_PENALTY_FACTOR = 0.0
+NDefines.NAI.AIFC_TARGET_SHORT_PATH_PENALTY_FACTOR = 0.1
 
 
-NDefines.NAI.AIFC_REFRESH_NEED_PER_DAY = 2.0
-NDefines.NAI.AIFC_FRESHNESS_BASE_VALUE = 40.0                 --45         -- AIFC fronts have a "freshness value" which decreases if no progress is made. When it reaches zero, it will give up on the current target and try another.
-NDefines.NAI.AIFC_REFRESH_NEED_SUPPLY_FACTOR_PER_DAY = 1.0		--.8		-- Decrease freshness value with this multiplied by average supply ratio every day.
-NDefines.NAI.AIFC_FRESHNESS_ADD_ON_PROGRESS = 10.0 			--.25	-- Increase freshness value with this when we advance a province along the target path
-NDefines.NAI.AIFC_ACTIVATE_AVG_ORG_RATIO_THRESHOLD = 0.5           --.3    -- Only activate the offensive order if average organisation is above this.
+NDefines.NAI.AIFC_REFRESH_NEED_PER_DAY = 1.0  -- | [v13] was 2.0: do not abandon a target too fast
+NDefines.NAI.AIFC_FRESHNESS_BASE_VALUE = 55.0  -- [merge] 45 is the old 1.17.3 vanilla; real 1.20.2 vanilla is 55 (before: 45.0)
+NDefines.NAI.AIFC_REFRESH_NEED_SUPPLY_FACTOR_PER_DAY = 1.2  -- [merge] was 1.0, vanilla 0.8: an out-of-supply spearhead gives up sooner (before: 1.0)
+NDefines.NAI.AIFC_FRESHNESS_ADD_ON_PROGRESS = 20.0  --.25	-- Increase freshness value with this when we advance a province along the target path | [v13] was 10.0: a spearhead that advances keeps going
+NDefines.NAI.AIFC_ACTIVATE_AVG_ORG_RATIO_THRESHOLD = 0.35  -- [merge] was 0.5, vanilla 0.2: no push on 20% org, but not switched off after one battle (before: 0.5)
 NDefines.NAI.AIFC_OFFENSIVE_DEACTIVATION_DAYS_THRESHOLD = 5            --5 -- Deactivate the offensive order only if the conditions have been unfulfilled for this many days.
 
-NDefines.NAI.AIFC_CA_DIVISIONS_PER_PROVINCE = 2.0
-NDefines.NAI.AIFC_UNIT_RATIO_BASE = 0.10 --.15 -- After fulfilling minimum front unit needs, this ratio of the "extra"/desired units can be allocated to AI force concentration duty
+NDefines.NAI.AIFC_CA_DIVISIONS_PER_PROVINCE = 2  -- | [v13] was 2.0: narrower, denser spearhead
+NDefines.NAI.AIFC_UNIT_RATIO_BASE = 0.25  --.15 -- After fulfilling minimum front unit needs, this ratio of the "extra"/desired units can be allocated to AI force concentration duty | [v13] was 0.10: bigger strike groups; mod strategies add 0.15 on top
 
  -- =====================================================================================
  -- THEATRE GENERATION, MERGING & UNIT DISTRIBUTION
  -- =====================================================================================
 NDefines.NAITheatre.AI_THEATRE_AI_FRONT_MIN_DESIRED_RATIO = 0.18  -- vanilla 0.18 | Fronts are sorted based on priority, we nudge unit demand based on this sorting, the higher the value the more units the most important front gets | [FAI v2] 0.65->0.45: primary cause of the ally-border starvation bug (Barbarossa via Hungary/Romania) -- top front was hoovering everything. Still 2.5x vanilla concentration
-NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_MAX_SCORE = 2.4  -- vanilla 250000 | Max Score that a unit can have when being distributed to ai fronts, higher value means more granularity in score changes, lower values means less variation in where units can go | [FAI]
-NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_PERCENTAGE_OF_MINIMUM_UNITS_TO_KEEP = 0.35  -- vanilla 1.0 | How much should a frontline adheer to its minimum unit demand, when removing/reassigning units | [FAI]
-NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_SAME_THEATRE_SCORE_MODIFIER = 0.30  -- vanilla 0.25 | Value that affects the score of units when distributing to fronts within the same theatre, its a percentage multiplier, the higher it is the higher the chance of units staying in close proximity | [FAI v2] 0.35->0.30: ally-border segments are usually a separately generated theatre; trimmed stickiness so units can cross into them
+NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_MAX_SCORE = 250000  -- vanilla 250000 | Max Score that a unit can have when being distributed to ai fronts, higher value means more granularity in score changes, lower values means less variation in where units can go | [FAI] | [v3] was 2.4: restores vanilla scoring granularity
+NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_PERCENTAGE_OF_MINIMUM_UNITS_TO_KEEP = 1.0  -- vanilla 1.0 | How much should a frontline adheer to its minimum unit demand, when removing/reassigning units | [FAI] | [v3] was 0.35: fronts keep their minimum garrison | [v4] back to vanilla: a front never gives units away below its minimum, so a swap cannot leave it empty
+NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_SAME_THEATRE_SCORE_MODIFIER = 1.5  -- [merge] was 0.30, real 1.20.2 vanilla 1.0: local divisions beat cross-map transfers (before: 0.30)
 
 NDefines.NAITheatre.AI_THEATRE_GENERATION_MINIMUM_STATE_COUNT = 4  -- vanilla 3 | Small Theatres - Minimum state count for a theatre | [FAI]
 NDefines.NAITheatre.AI_THEATRE_GENERATION_MAX_DISTANCE_TO_MERGE = 250  -- vanilla 200 | Small Theatres - Dont merge with too far away theatres, higher value means less merging will occur | [FAI]
 NDefines.NAITheatre.AI_THEATRE_BREAKDOWN_MAX_DISTANCE_TO_MERGE = 350  -- vanilla 200 | Dont merge with too far away theatres, higher value means less merging will occur | [FAI]
 NDefines.NAITheatre.AI_THEATRE_GENERATION_BORDER_SIZE_RESTRICTION = 9  -- vanilla 7 | Theatres are generated based off borders, Higher value means larger theatres | [FAI]
 
-NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_MAX_PERCENT_UNMET_DEMAND_PER_FRONT = 0.5  -- vanilla 0.5 | Percentage of how much fronts should request from other lower priority fronts, 0 means once a front gets hold of a unit it stays there forever until its demand is reduced, controlls shuffling of units. | [FAI v2] 0.2->0.35: ally-border fronts are created AT wardec, after the main front owns all units -- at 0.2 they could never pull any away. Still below vanilla to avoid shuffle-thrash
+NDefines.NAITheatre.AI_THEATRE_DISTRIBUTION_MAX_PERCENT_UNMET_DEMAND_PER_FRONT = 0.25  -- vanilla 0.5 | Percentage of how much fronts should request from other lower priority fronts, 0 means once a front gets hold of a unit it stays there forever until its demand is reduced, controlls shuffling of units. | [FAI v2] 0.2->0.35: ally-border fronts are created AT wardec, after the main front owns all units -- at 0.2 they could never pull any away. Still below vanilla to avoid shuffle-thrash | [v4] was 0.5: high-priority fronts pull fewer units off quieter fronts that are still in contact
 NDefines.NAITheatre.AI_THEATRE_SUPPLY_CRISIS_LIMIT = 0.25  -- vanilla 0.1 | If a unit is standing in an area with this supply ratio it will try to escape
 
  -- =====================================================================================
@@ -376,7 +375,7 @@ NDefines.NAITheatre.AI_THEATRE_SUPPLY_CRISIS_LIMIT = 0.25  -- vanilla 0.1 | If a
 NDefines.NAI.AREA_DEFENSE_BASE_IMPORTANCE = 30  -- vanilla 30 | Area defense order base importance value (used for determining order of troop selections)
 NDefines.NAI.AREA_DEFENSE_CIVIL_WAR_IMPORTANCE = 30  -- vanilla 30 | Area defense order importance value when a country is in a civil war as target or revolter.
 NDefines.NAI.AREA_DEFENSE_IMPORTANCE_FACTOR = 1.0  -- vanilla 1.0 | used to balance defensive area importance vs other fronts | [BIC]
-NDefines.NAI.STATE_CONTROL_FOR_AREA_DEFENSE = 1.0  -- vanilla 0.4 | To avoid AI sending area defense to area with very little foothold | [BIC]
+NDefines.NAI.STATE_CONTROL_FOR_AREA_DEFENSE = 0.2  -- vanilla 0.4 | To avoid AI sending area defense to area with very little foothold | [BIC] | [v3] was 1.0: area defense can go to partly held states
 
  -- Default area defense settings
 NDefines.NAI.AREA_DEFENSE_SETTING_VP = true  -- vanilla false
@@ -400,8 +399,8 @@ NDefines.NAI.AREA_DEFENSE_HOME_VP_WEIGHT = { 0.02, 0.75, 1.20 }  -- vanilla { 0.
 NDefines.NAI.AREA_DEFENSE_OTHER_VP_WEIGHT = { 0.0, 0.0, 1.0 }  -- vanilla { 0.0, 0.0, 1.0 }
 
 NDefines.NAI.AREA_DEFENSE_CAPITAL_PEACE_COAST_WEIGHT = { 0.0, 0.1, 0.2 }  -- vanilla { 0.0, 0.0, 0.0 }
-NDefines.NAI.AREA_DEFENSE_CAPITAL_COAST_WEIGHT = { 0.0, 0.20, 0.45 }  -- vanilla { 0.0, 0.2, 0.7 } | [FAI]
-NDefines.NAI.AREA_DEFENSE_HOME_COAST_WEIGHT = { 0.0, 0.08, 0.18 }  -- vanilla { 0.0, 0.1, 0.5 } | [FAI]
+NDefines.NAI.AREA_DEFENSE_CAPITAL_COAST_WEIGHT = { 0.0, 0.2, 0.6 }  -- [merge] was { 0.0, 0.20, 0.45 }, vanilla { 0.0, 0.2, 0.7 } (before: { 0.0, 0.20, 0.45 })
+NDefines.NAI.AREA_DEFENSE_HOME_COAST_WEIGHT = { 0.0, 0.1, 0.35 }  -- [merge] was { 0.0, 0.08, 0.18 }, vanilla { 0.0, 0.1, 0.5 }: more coast guard vs landings (before: { 0.0, 0.08, 0.18 })
 NDefines.NAI.AREA_DEFENSE_OTHER_COAST_WEIGHT = { 0.0, 0.03, 0.08 }  -- vanilla { 0.0, 0.0, 0.0 } | [FAI]
 
 NDefines.NAI.AREA_DEFENSE_CAPITAL_PEACE_BASE_WEIGHT = { 0.2, 1.0, 1.0 }  -- vanilla { 0.0, 0.0, 0.0 }
@@ -439,8 +438,8 @@ NDefines.NAI.AIR_SUPERIORITY_FOR_FRIENDLY_CAS_RATIO = 0.75  -- vanilla 0.75 | De
  -- =====================================================================================
  -- AIR AI — LAND DEFENSE
  -- =====================================================================================
-NDefines.NAI.LAND_DEFENSE_INTERSEPTORS_PER_BOMBERS = 1.0           -- vanilla 1.0
-NDefines.NAI.LAND_DEFENSE_INTERSEPTORS_PER_PLANE = 0               -- vanilla 0
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NAI.LAND_DEFENSE_INTERSEPTORS_PER_BOMBERS = 1.0           -- vanilla 1.0
+-- [v12] not in the 1.20 00_defines.lua, did nothing: NDefines.NAI.LAND_DEFENSE_INTERSEPTORS_PER_PLANE = 0               -- vanilla 0
 NDefines.NAI.LAND_DEFENSE_MIN_FACTORIES_FOR_AIR_IMPORTANCE = 0  -- vanilla 5 | If amount of factories is less importance of factories won't apply | [BIC]
 NDefines.NAI.LAND_DEFENSE_RAID_IMPORTANCE = 500  -- vanilla 500 | Strategic importance of detected raids targetting us | [BIC]
 NDefines.NAI.LAND_DEFENSE_FIGHERS_PER_RAID = 100  -- vanilla 100 | Amount of air superiority planes requested per detected raid targetting us | [BIC]
@@ -530,17 +529,17 @@ NDefines.NAI.NAVAL_STRIKE_PLANES_PER_SHIP = 10  -- vanilla 20 | Amount of bomber
 NDefines.NAI.PORT_STRIKE_PLANES_PER_SHIP = 8  -- vanilla 10 | Amount of bombers request per enemy ship in the port | [BIC]
 NDefines.NAI.NAVAL_MIN_EXCORT_PLANES = 25  -- vanilla 0 | Min amount of planes requested to excort operations | [BIC]
 
-NDefines.NAI.NAVAL_AIR_SUPERIORITY_IMPORTANCE = -0.1  -- vanilla 4.0 | Strategic importance of air superiority ( amount of enemy planes in area ) | [BIC]
-NDefines.NAI.NAVAL_SHIP_AIR_IMPORTANCE = 75  -- vanilla 2.0 | Naval ship air importance | [BIC]
-NDefines.NAI.NAVAL_SHIP_IN_PORT_AIR_IMPORTANCE = 50  -- vanilla 6.0 | Naval ship in the port air importance | [BIC]
-NDefines.NAI.NAVAL_COMBAT_AIR_IMPORTANCE = 500.0  -- vanilla 8.0 | Naval combat air importance | [BIC]
-NDefines.NAI.NAVAL_TRANSFER_AIR_IMPORTANCE = 50.0  -- vanilla 0.0 | Naval transfer air importance | [BIC]
-NDefines.NAI.NAVAL_COMBAT_TRANSFER_AIR_IMPORTANCE = 750.0  -- vanilla 50.0 | Naval combat involving enemy land units | [BIC]
+NDefines.NAI.NAVAL_AIR_SUPERIORITY_IMPORTANCE = 4.0  -- vanilla 4.0 | Strategic importance of air superiority ( amount of enemy planes in area ) | [BIC]
+NDefines.NAI.NAVAL_SHIP_AIR_IMPORTANCE = 4  -- vanilla 2.0 | Naval ship air importance | [BIC]
+NDefines.NAI.NAVAL_SHIP_IN_PORT_AIR_IMPORTANCE = 6  -- vanilla 6.0 | Naval ship in the port air importance | [BIC]
+NDefines.NAI.NAVAL_COMBAT_AIR_IMPORTANCE = 40  -- vanilla 8.0 | Naval combat air importance | [BIC]
+NDefines.NAI.NAVAL_TRANSFER_AIR_IMPORTANCE = 10  -- vanilla 0.0 | Naval transfer air importance | [BIC]
+NDefines.NAI.NAVAL_COMBAT_TRANSFER_AIR_IMPORTANCE = 150  -- vanilla 50.0 | Naval combat involving enemy land units | [BIC]
 NDefines.NAI.NAVAL_IMPORTANCE_SCALE = 0.5  -- vanilla 0.65 | Naval total importance scale (every naval score get's multiplied by it) | [BIC]
 NDefines.NAI.NAVAL_COMBAT_OUR_NAVY_MULT_ON_IMPORTANCE = 0.60  -- vanilla 0.35 | Naval region importance are scaled by our ships as well | [BIC]
 NDefines.NAI.NAVAL_COMBAT_ALLY_NAVY_MULT_ON_IMPORTANCE = 0.25  -- vanilla 0.15 | Naval region importance are scaled by our ships as well | [BIC]
-NDefines.NAI.NAVAL_COMBAT_MIN_OUR_NAVY_MULT_ON_IMPORTANCE = 1.0  -- vanilla 0.5 | Min scale factor for naval region importance from our ships | [BIC]
-NDefines.NAI.NAVAL_COMBAT_MAX_OUR_NAVY_MULT_ON_IMPORTANCE = 2.0  -- vanilla 1.0 | Max scale factor for naval region importance from our ships | [BIC]
+NDefines.NAI.NAVAL_COMBAT_MIN_OUR_NAVY_MULT_ON_IMPORTANCE = 0.5 -- vanilla 0.5 | Min scale factor for naval region importance from our ships | [BIC]
+NDefines.NAI.NAVAL_COMBAT_MAX_OUR_NAVY_MULT_ON_IMPORTANCE = 1.0  -- vanilla 1.0 | Max scale factor for naval region importance from our ships | [BIC]
 
 NDefines.NAI.NAVAL_PATROL_PLANES_PER_SHIP_PATROLLING = 15  -- vanilla 10.0 | Amount of naval patrol planes per ship on a patrol mission | [BIC]
 NDefines.NAI.NAVAL_PATROL_PLANES_PER_SHIP_RAIDING = 20  -- vanilla 10.0 | Amount of naval patrol planes per ship on a convoy raid mission | [BIC]
@@ -569,36 +568,57 @@ NDefines.NSupply.AI_FRONT_MINIMUM_UNITS_PER_PROVINCE_FOR_SUPPLY_CALCULATIONS = 0
 NDefines.NAI.UPDATE_SUPPLY_BOTTLENECKS_FREQUENCY_HOURS = 144  -- vanilla 168; | Check for and try to fix supply bottlenecks this often. (168 hours = 1 week) | [FAI]
 NDefines.NAI.FIX_SUPPLY_BOTTLENECK_SATURATION_THRESHOLD = 0.6  -- vanilla 0.85; | Try to fix supply bottlenecks if supply node saturation exceeds this value. | [FAI]
 
+-- ============================================================================
+-- [FAI v2.2] NEW DEFINES
+-- Vanilla defaults FAI never touched, found in a full 00_defines.lua diff.
+-- All AI-evaluation only: none of these alter combat math for players.
+-- ============================================================================
+NDefines.NAI.PLAN_ACTIVATION_PLAYER_WEIGHT_FACTOR = 5.0  -- vanilla 50.0 | AI countries will hold on activating plans if player controlled countries have plans in the same location. | [FAI v2.2] THE "my allies do nothing on my front" define. Vanilla defers to players 50x harder than to AI majors (1.5). At 5.0, AI allies actually fight alongside the player instead of spectating
+NDefines.NAI.FRONT_EVAL_UNIT_SUPPLY_AND_ORG_LACK_IMPACT = 1.0  -- vanilla 1.0 | scale how painful the AI thinks a combined lack of supply and organization is for units | [FAI v2.2] degraded units are evaluated as degraded: more caution exactly when exhausted, pairs with the supply execution hierarchy
+NDefines.NAI.FRONT_EVAL_UNIT_AIR_SUP_IMPACT = 1.25  -- vanilla 1.0 | scale how good the AI thinks air superiority is for units | [FAI v2.2] air status weighs more in front evaluation: presses harder under green air, more respectful of red air
+NDefines.NAI.MIN_FRONT_SCORE_FOR_AFTER_INVASION_AREAS = 3000  -- vanilla 1500 | min score for army fronts that are created on recently invaded regions | [FAI v2.2] fresh footholds get guaranteed front priority so landings are fed. Defines-side twin of the foothold followup and beachhead strategies
+NDefines.NAITheatre.AI_THEATRE_SEARCH_SUPPLY_NODE_MAX_DEPTH = 7  -- vanilla 5 | Max depth of breadth-first search while looking for supply nodes when out of supply | [FAI v2.2] units escaping supply death look further for a way out
+NDefines.NAI.CONSTRUCTION_PRIO_SUPPLY_BUILDING = 1.30  -- vanilla 1.10 | base prio for supply buildings (supply hubs, ports) in the construction queue | [FAI v2.2] partial answer to the long-listed "AI supply construction remains limited" known issue
+
+-- Army headquarters (v1.11, DLC Thunder at Our Gates) ---------------------------
+-- An army without a deployed HQ gets only 80% of the planning cap and
+-- planning speed (NMilitary.PLANNING_CAP_NO_HQ_SCALING). The vanilla AI
+-- deploys at most 5 HQs, only for armies of 10+ divisions, and stops for
+-- good after 3 captured generals.
+NDefines.NAI.MAX_DEPLOYED_ARMY_HQS = 24					-- vanilla 5
+NDefines.NAI.ARMY_LEADER_MIN_DIVISIONS_FOR_HQ = 6			-- vanilla 10
+NDefines.NAI.MAX_CAPTURED_GENERALS_TO_STOP_HQ_DEPLOY = 8	-- vanilla 3
+
+-- Cryptology (v1.5, La Resistance) ------------------------------------------------
+-- The AI computes a score for every broken enemy cipher and activates it
+-- when the score is above a threshold. Vanilla lowers the threshold down
+-- to 40% the longer a broken cipher waits, so it is often spent at a quiet
+-- moment. Strong AI lowers it only to 60% and gives more score when its
+-- armies are fighting on that front, so ciphers are spent in battles
+-- (offensives are timed in strong_ai_crypto.txt).
+NDefines.NAI.CRYPTO_ACTIVATE_NUM_DAYS_DROP_OFF = 0.6				-- vanilla 0.4
+NDefines.NAI.CRYPTO_ACTIVATION_SCORE_ARMIES_IN_COMBAT_BONUS = 0.4	-- vanilla 0.2
+
  -- =====================================================================================
- -- NAVAL INVASIONS
+ -- [v13] EXTRA AI DEFINES (not set by this mod before)
  -- =====================================================================================
-NDefines.NAI.MAX_INVASION_SIZE = 64  -- vanilla 24 | max invasion group size | [FAI/BIC]
-NDefines.NAI.MIN_INVASION_AREA_SIZE_FOR_FLOATING_HARBORS = 1  -- vanilla 15 | AI will consider using floating harbors for naval invasion if invasion area is larger than this many provinces | [FAI/BIC]
-NDefines.NAI.MAX_DISTANCE_NAVAL_INVASION = 150.0  -- vanilla 200.0 | AI is extremely unwilling to plan naval invasions above this naval distance limit. | [FAI v2] 100->150: stalemate breaker needs 'go around it' to include islands; still below vanilla to block suicide long-range landings
-
-NDefines.NAI.INVASION_TARGET_DISTANCE_DENOMINATOR = 1000  -- vanilla 1000 | When selecting invasion target, divide this with (pixel) distance to get distance score factor. (Doesn't really affect the relative scoring, but it affects the linearity of the score function.)
-NDefines.NAI.INVASION_TARGET_NO_PORT_FACTOR = 0.1  -- vanilla 0.3 | When selecting invasion target, multiply score with this if the target has no port | [FAI/BIC]
-NDefines.NAI.INVASION_TARGET_TRUNCATION_SELECT_THRESHOLD = 0.9  -- vanilla 0.6 | When selecting invasion target, use this threshold for truncation selection. (1.0 means select highest scored target, 0.0 means select randomly from all possible target, 0.5 means select randomly from all targets with more than 50 % of highest score) | [FAI/BIC]
-NDefines.NAI.INVASION_TARGET_PRIO_NOT_ENEMY_FACTOR = 0.15  -- vanilla 0.17 | When calculating priority for an invasion, factor the score with this if the target is not an actual enemy. | [FAI/BIC]
-
-NDefines.NAI.ENEMY_HOME_AREA_RATIO_TO_DISABLE_INVASIONS = 0.3  -- vanilla 0.3 | if we are fighting against an enemy home area from our home area and if the enemy area is larger than this ratio, non strategy invasions are disabled | [BIC]
-NDefines.NAI.ENEMY_NAVY_STRENGTH_DONT_BOTHER = 1.9  -- vanilla 2.5 | If the enemy has a navy at least these many times stronger that the own, don't bother invading | [BIC]
-NDefines.NAI.RELATIVE_STRENGTH_TO_INVADE = 0.09  -- vanilla 0.08 | Compares the estimated strength of the country/faction compared to it's enemies to see if it should invade or stay at home to defend. | [BIC]
-NDefines.NAI.RELATIVE_STRENGTH_TO_INVADE_DEFENSIVE = 0.1  -- vanilla 0.4 | Compares the estimated strength of the country/faction compared to it's enemies to see if it should invade or stay at home to defend, but while being a defensive country. | [BIC]
-
-NDefines.NAI.MAX_UNIT_RATIO_FOR_INVASIONS = 0.3  -- vanilla 0.4 | countries won't use armies more than this ratio of total units for invasions | [BIC]
-NDefines.NAI.MIN_UNIT_RATIO_FOR_INVASIONS = 0.1  -- vanilla 0.1 | don't allocate more divisions than this for naval invasions | [BIC]
-NDefines.NAI.MIN_INVASION_PLAN_VALUE_TO_EXECUTE = 0.75  -- vanilla 0.3 | ai will only activate invasions if plan value is above this | [BIC]
-NDefines.NAI.MIN_INVASION_ORG_FACTOR_TO_EXECUTE = 0.85  -- vanilla 0.9 | ai will only activate invasions if average org factor is above this | [BIC]
-NDefines.NAI.MIN_INVASION_UNITS_READY_TO_EXECUTE = 0.8  -- vanilla 0.9 | ai will only activate invasions if this ratio of assigned units are ready | [BIC]
-
-NDefines.NAI.INVASION_COASTAL_PROVS_PER_ORDER = 60  -- vanilla 24 | AI will consider one extra invasion per number of provinces stated here (num orders = total coast / this) | [BIC]
-NDefines.NAI.NAVAL_INVADED_AREA_PRIO_DURATION = 90  -- vanilla 90 | after successful invasion, AI will prio the enemy area for this number of days | [BIC]
-NDefines.NAI.NAVAL_INVADED_AREA_PRIO_MULT = 2.0  -- vanilla 1.2 | fronts that belongs to recent invasions gets more prio | [BIC]
-NDefines.NAI.MIN_NUM_CONQUERED_PROVINCES_TO_DEPRIO_NAVAL_INVADED_FRONTS = 30  -- vanilla 20 | if you conquer this amount of provinces after a naval invasion, it will lose its prio status and will act as a regular front | [BIC]
-
-NDefines.NAI.FAILED_INVASION_AVOID_DURATION = 180  -- vanilla 60 | after a failed invasion, AI will down-prioritize invading the same area again for this number of days | [BIC]
-NDefines.NAI.FAILED_INVASION_AREA_PRIO_FACTOR = 0.05  -- vanilla 0.5 | for every failed invasion on an area, factor that area's invasion prio with this value | [BIC]
-NDefines.NAI.FAILED_INVASION_PORT_PRIO_FACTOR = 0.05  -- vanilla 0.66 | for every failed invasion on a target port (province), factor the chance that we try to invade that same port again (relative to other ports) | [BIC]
-
-NDefines.NAI.CURRENT_LAW_SCORE_BONUS = 30.0  -- vanilla 50.0 | current score will get an additional bonus to its ai weight | [FAI/BIC]
+ -- Attack decision
+NDefines.NAI.PLAN_FACTION_WEAK_TO_ABORT = 0.55  -- vanilla 0.65 | stop an attack when 55% of its divisions are worn out, not 65%
+NDefines.NAI.LOW_PRIO_TEMPLATE_PENALTY_FOR_FRONTS = 700  -- vanilla 500 | weak templates go to garrisons, not the front
+ -- Spearheads (AIFC)
+NDefines.NAI.AIFC_ACTIVATE_IN_POSITION_RATIO_THRESHOLD = 0.4  -- vanilla 0.3 | wait until 40% of the strike group is in place
+NDefines.NAI.AIFC_TARGET_CAPITAL_SCORE_EXTRA = 20.0  -- [merge] was 15 in v13: spearheads go for the capital harder (before: 15.0)
+NDefines.NAI.AIFC_TARGET_VP_SCORE_FACTOR = 1.5  -- vanilla 1.0 | [merge] big cities weigh more than supply hubs as spearhead targets
+NDefines.NAI.AIFC_PATH_COST_PER_FORT_LEVEL = 0.5  -- vanilla 0.3 | go around forts
+NDefines.NAI.AIFC_PATH_COST_TRN_HILLS = 1.3  -- vanilla 1.2 | go around hills
+NDefines.NAI.AIFC_PATH_COST_TRN_JUNGLE = 3.5  -- vanilla 3.0 | go around jungle
+NDefines.NAI.AIFC_UNIT_OFFENSIVE_SCORE_FACTOR_BREAKTHROUGH = 15.0  -- vanilla 11.0 | prefer breakthrough divisions in the strike group
+ -- Expeditionary forces: keep helping through normal losses
+NDefines.NAI.CASUALTY_RATIO_TO_NOT_SEND_EXPEDITIONARIES = 0.08  -- vanilla 0.05
+NDefines.NAI.CASUALTY_RATIO_TO_PULL_EXPEDITIONARIES_BACK = 0.15  -- vanilla 0.1
+NDefines.NAI.SURRENDER_LEVEL_TO_NOT_SEND_EXPEDITIONARIES = 0.2  -- vanilla 0.15
+NDefines.NAI.NUM_DAYS_TO_PULL_EXPEDITIONARIES_BACK = 30  -- vanilla 14
+ -- Air and raids
+NDefines.NAI.WANTED_LAND_PLANES_PER_DIVISION = 25  -- vanilla 20 | build more planes per division
+NDefines.NAI.MAX_AIR_WINGS_RELEASED_PER_UPDATE = 2  -- vanilla 1 | new in 1.20.2, code not read: free surplus wings faster
+NDefines.NAI.RAIDS_MIN_SUCCESS_FOR_LAUNCH = 0.6  -- vanilla 0.55 | skip coin-flip raids

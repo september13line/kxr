@@ -92,9 +92,6 @@ NDefines.NAI.UPGRADE_DIVISION_RELUCTANCE = 3  -- vanilla 7 | How often to consid
 NDefines.NAI.UPGRADE_PERCENTAGE_OF_FORCES = 0.08  -- vanilla 0.20 | How big part of the army that should be considered for upgrading
 NDefines.NAI.UPGRADES_DEFICIT_LIMIT_DAYS = 120  -- vanilla 60 | Ai will avoid upgrading units in the field to new templates if it takes longer than this to fullfill their equipment need
 
-NDefines.NAI.LOW_PRIO_TEMPLATE_BONUS_FOR_GARRISONS = 300000  -- vanilla 1000 | bonus to make ai more likely to assign low prio units to garrisons
-NDefines.NAI.LOW_PRIO_TEMPLATE_PENALTY_FOR_FRONTS = -2000  -- vanilla 500 | penalty to make ai less likely to assign low prio units to fronts
-
 NDefines.NAI.START_TRAINING_EQUIPMENT_LEVEL = 0.25  -- vanilla 0.40 | ai will not start to train if equipment drops below this level
 NDefines.NAI.STOP_TRAINING_EQUIPMENT_LEVEL = 0.10  -- vanilla 0.25 | ai will not train if equipment drops below this level
 NDefines.NAI.START_TRAINING_SUPPLY_LEVEL = 0.25  -- vanilla 0.40 | ai will not start to train if supply ratio drops below this level
@@ -103,8 +100,8 @@ NDefines.NAI.STOP_TRAINING_SUPPLY_LEVEL = 0.15  -- vanilla 0.30 | ai will not tr
 --------------------------------------------------
 -- EQUIPMENT PRODUCTION
 --------------------------------------------------
-NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR = 0.3 -- Base value for how much of currently used equipment the AI will at least strive to have in stock
-NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR_GARRISON = 0.1 -- Base value for how much of currently used equipment the AI will at least strive to have in stock for garrison forces
+NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR = 0.4 -- vanilla 0.8 | Base value for how much of currently used equipment the AI will at least strive to have in stock
+NDefines.NAI.PRODUCTION_EQUIPMENT_SURPLUS_FACTOR_GARRISON = 0.1 -- vanilla 0.3 | Base value for how much of currently used equipment the AI will at least strive to have in stock for garrison forces
 
 --------------------------------------------------
 -- NAVY & AIR FORCE TRAINING
@@ -124,11 +121,48 @@ NDefines.NAI.RAILWAY_GUN_PRODUCTION_MIN_FACTORIES = 25  -- vanilla 10 | Minimum 
 --------------------------------------------------
 -- INTELLIGENCE AGENCY
 --------------------------------------------------
-NDefines.NOperatives.AGENCY_AI_BASE_NUM_FACTORIES = 10.0  -- vanilla 25.0 | Used by AI to pace the upgrades. Formula : if( AGENCY_AI_BASE_NUM_FACTORIES <= num_civ_factories - num_upgrades * AGENCY_AI_PER_UPGRADE_FACTORIES ) | [FAI]
-NDefines.NOperatives.AGENCY_AI_PER_UPGRADE_FACTORIES = 2.0  -- vanilla 6.0 | Used by AI to pace the upgrades. Formula : if( AGENCY_AI_BASE_NUM_FACTORIES <= num_civ_factories - num_upgrades * AGENCY_AI_PER_UPGRADE_FACTORIES ) | [FAI]
+NDefines.NOperatives.AGENCY_AI_BASE_NUM_FACTORIES = 15.0  -- vanilla 25.0 | Used by AI to pace the upgrades. Formula : if( AGENCY_AI_BASE_NUM_FACTORIES <= num_civ_factories - num_upgrades * AGENCY_AI_PER_UPGRADE_FACTORIES ) | [FAI]
+NDefines.NOperatives.AGENCY_AI_PER_UPGRADE_FACTORIES = 4.0  -- vanilla 6.0 | Used by AI to pace the upgrades. Formula : if( AGENCY_AI_BASE_NUM_FACTORIES <= num_civ_factories - num_upgrades * AGENCY_AI_PER_UPGRADE_FACTORIES ) | [FAI]
 
 --------------------------------------------------
 -- ARMS MARKET
 --------------------------------------------------
 NDefines.NAI.EQUIPMENT_MARKET_MAX_CIVS_FOR_PURCHASES_RATIO = 0.2  -- vanilla 0.1 | Ratio of available civilian factories to max use for equipment purchases (0.2 = 20 %, so 50 available civs would mean max ca 10 civs to spend on purchases at any one time). Gets modified by equipment_market_spend_factories AI strategy.
 NDefines.NAI.EQUIPMENT_MARKET_NR_DELIVERIES_SOFT_MAX = 7  -- vanilla 10 | AI tries to adjust assigned factories and amount of equipment to keep nr deliveries at max this
+
+--------------------------------------------------
+-- NAVAL INVASIONS
+--------------------------------------------------
+NDefines.NAI.MAX_INVASION_SIZE = 64  -- vanilla 24 | max invasion group size | [FAI/BIC]
+NDefines.NAI.MIN_INVASION_AREA_SIZE_FOR_FLOATING_HARBORS = 1  -- vanilla 15 | AI will consider using floating harbors for naval invasion if invasion area is larger than this many provinces | [FAI/BIC]
+NDefines.NAI.MAX_DISTANCE_NAVAL_INVASION = 400.0  -- vanilla 200.0 | AI is extremely unwilling to plan naval invasions above this naval distance limit. | [FAI v2] 100->150: stalemate breaker needs 'go around it' to include islands; still below vanilla to block suicide long-range landings
+
+NDefines.NAI.INVASION_TARGET_DISTANCE_DENOMINATOR = 1000  -- vanilla 1000 | When selecting invasion target, divide this with (pixel) distance to get distance score factor. (Doesn't really affect the relative scoring, but it affects the linearity of the score function.)
+NDefines.NAI.INVASION_TARGET_NO_PORT_FACTOR = 0.1  -- vanilla 0.3 | When selecting invasion target, multiply score with this if the target has no port | [FAI/BIC]
+NDefines.NAI.INVASION_TARGET_TRUNCATION_SELECT_THRESHOLD = 0.9  -- vanilla 0.6 | When selecting invasion target, use this threshold for truncation selection. (1.0 means select highest scored target, 0.0 means select randomly from all possible target, 0.5 means select randomly from all targets with more than 50 % of highest score) | [FAI/BIC]
+NDefines.NAI.INVASION_TARGET_PRIO_NOT_ENEMY_FACTOR = 0.15  -- vanilla 0.17 | When calculating priority for an invasion, factor the score with this if the target is not an actual enemy. | [FAI/BIC]
+
+NDefines.NAI.ENEMY_HOME_AREA_RATIO_TO_DISABLE_INVASIONS = 0.3  -- vanilla 0.3 | if we are fighting against an enemy home area from our home area and if the enemy area is larger than this ratio, non strategy invasions are disabled | [BIC]
+NDefines.NAI.ENEMY_NAVY_STRENGTH_DONT_BOTHER = 1.9  -- vanilla 2.5 | If the enemy has a navy at least these many times stronger that the own, don't bother invading | [BIC]
+NDefines.NAI.RELATIVE_STRENGTH_TO_INVADE = 0.09  -- vanilla 0.08 | Compares the estimated strength of the country/faction compared to it's enemies to see if it should invade or stay at home to defend. | [BIC]
+NDefines.NAI.RELATIVE_STRENGTH_TO_INVADE_DEFENSIVE = 0.1  -- vanilla 0.4 | Compares the estimated strength of the country/faction compared to it's enemies to see if it should invade or stay at home to defend, but while being a defensive country. | [BIC]
+
+NDefines.NAI.INVASION_UNITS_READY_AT_MIN_PLAN = 0.90               -- Required readiness ratio when plan value is minimal (vanilla: 0.75)
+NDefines.NAI.INVASION_UNITS_READY_AT_MAX_PLAN = 0.40               -- Required readiness ratio when plan value is maximal (vanilla: 0.25)
+
+NDefines.NAI.MAX_UNIT_RATIO_FOR_INVASIONS = 0.3  -- vanilla 0.4 | countries won't use armies more than this ratio of total units for invasions | [BIC]
+NDefines.NAI.MIN_UNIT_RATIO_FOR_INVASIONS = 0.1  -- vanilla 0.1 | don't allocate more divisions than this for naval invasions | [BIC]
+NDefines.NAI.MIN_INVASION_PLAN_VALUE_TO_EXECUTE = 0.5  -- vanilla 0.3 | ai will only activate invasions if plan value is above this | [BIC] | [v12] was 0.75
+NDefines.NAI.MIN_INVASION_ORG_FACTOR_TO_EXECUTE = 0.5  -- vanilla 0.9 | ai will only activate invasions if average org factor is above this | [BIC] | [v12] was 0.85: invasions rarely launched
+NDefines.NAI.MIN_INVASION_UNITS_READY_TO_EXECUTE = 0.4  -- vanilla 0.9 | ai will only activate invasions if this ratio of assigned units are ready | [BIC] | [v12] was 0.8
+
+NDefines.NAI.INVASION_COASTAL_PROVS_PER_ORDER = 60  -- vanilla 24 | AI will consider one extra invasion per number of provinces stated here (num orders = total coast / this) | [BIC]
+NDefines.NAI.NAVAL_INVADED_AREA_PRIO_DURATION = 90  -- vanilla 90 | after successful invasion, AI will prio the enemy area for this number of days | [BIC]
+NDefines.NAI.NAVAL_INVADED_AREA_PRIO_MULT = 2.0  -- vanilla 1.2 | fronts that belongs to recent invasions gets more prio | [BIC]
+NDefines.NAI.MIN_NUM_CONQUERED_PROVINCES_TO_DEPRIO_NAVAL_INVADED_FRONTS = 30  -- vanilla 20 | if you conquer this amount of provinces after a naval invasion, it will lose its prio status and will act as a regular front | [BIC]
+
+NDefines.NAI.FAILED_INVASION_AVOID_DURATION = 180  -- vanilla 60 | after a failed invasion, AI will down-prioritize invading the same area again for this number of days | [BIC]
+NDefines.NAI.FAILED_INVASION_AREA_PRIO_FACTOR = 0.05  -- vanilla 0.5 | for every failed invasion on an area, factor that area's invasion prio with this value | [BIC]
+NDefines.NAI.FAILED_INVASION_PORT_PRIO_FACTOR = 0.05  -- vanilla 0.66 | for every failed invasion on a target port (province), factor the chance that we try to invade that same port again (relative to other ports) | [BIC]
+
+NDefines.NAI.CURRENT_LAW_SCORE_BONUS = 30.0  -- vanilla 50.0 | current score will get an additional bonus to its ai weight | [FAI/BIC]

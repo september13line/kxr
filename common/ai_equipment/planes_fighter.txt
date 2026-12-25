@@ -96,10 +96,7 @@ generic_fighter = {
 				factor = 0 #let's not waste XP here
 			}
 			modifier = {
-				OR = {
-					any_subject_country = { check_variable = { rubber > 100 } }
-					rubber > 100
-				}
+				has_lots_of_rubber = yes
 				factor = 0
 			}
 		}
@@ -127,8 +124,7 @@ generic_fighter = {
 				factor = 0 #let's not waste XP here
 			}
 			modifier = {
-				NOT = { any_subject_country = { check_variable = { rubber > 100 } } }
-				NOT = { rubber > 100 }
+				has_lots_of_rubber = no
 				factor = 0
 			}
 		}
@@ -156,10 +152,7 @@ generic_fighter = {
 				factor = 0 #let's not waste XP here
 			}
 			modifier = {
-				OR = {
-					any_subject_country = { check_variable = { rubber > 100 } }
-					rubber > 100
-				}
+				has_lots_of_rubber = yes
 				factor = 0
 			}
 		}
@@ -203,8 +196,7 @@ generic_fighter = {
 				factor = 0 #let's not waste XP here
 			}
 			modifier = {
-				NOT = { any_subject_country = { check_variable = { rubber > 100 } } }
-				NOT = { rubber > 100 }
+				has_lots_of_rubber = no
 				factor = 0
 			}
 		}

@@ -48,6 +48,7 @@ light_sp_infantry = {
 				artillery = 1
 				light_tank_recon = 1
 				engineer = 1
+				field_hospital = 1
 			}
 
 			regimental_support = {
@@ -67,11 +68,11 @@ light_sp_infantry = {
 			}
 			modifier = {
 				factor = 0
-				num_of_military_factories < 60
+				num_of_military_factories < 90
 			}
 			modifier = {
 				factor = 2
-				num_of_military_factories > 60
+				num_of_military_factories > 90
 			}
 		}
 
@@ -107,11 +108,11 @@ light_sp_infantry = {
 			}
 			modifier = {
 				factor = 0
-				num_of_military_factories < 120
+				num_of_military_factories < 180
 			}
 			modifier = {
 				factor = 4
-				num_of_military_factories > 120
+				num_of_military_factories > 180
 			}
 		}
 
